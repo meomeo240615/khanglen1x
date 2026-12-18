@@ -97,7 +97,7 @@ find 'rootfs/lib/modules' -type f -name "*.ko" -exec xz --x86 -ze9T0 {} +
 depmod -b rootfs $(ls rootfs/lib/modules)
 
 # create config shit
-echo 'palen1x' > rootfs/etc/hostname
+echo 'khanglen1x' > rootfs/etc/hostname
 echo "PATH=$ROOTFS_PATH" > rootfs/root/.bashrc
 echo 'welcome' >> rootfs/root/.bashrc
 

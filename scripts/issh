@@ -5,7 +5,16 @@ prompt() {
   read -r "$2"
 }
 
+printf '\033[1;34m'
 cat << "EOF"
+╭──────────────────────────────────────────╮
+│        khanglen1x  ·  SSH over USB       │
+╰──────────────────────────────────────────╯
+EOF
+printf '\033[0m'
+
+cat << "EOF"
+
 Connect your iDevice to this computer
 
 The keyboard layout is in American Qwerty.

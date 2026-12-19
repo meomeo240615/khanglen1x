@@ -10,7 +10,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -22,7 +22,7 @@ jobs:
       - name: Install dependencies (apt)
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-user-static wget gawk debootstrap mtools xorriso ca-certificates curl libusb-1.0-0-dev gcc make gzip xz-utils unzip libc6-dev grub-common grub-pc-bin
+          sudo apt-get install -y wget gawk debootstrap mtools xorriso ca-certificates curl libusb-1.0-0-dev gcc make gzip xz-utils unzip libc6-dev grub-common grub-pc-bin cpio kmod binutils
 
       - name: Download palera1n resources
         run: |

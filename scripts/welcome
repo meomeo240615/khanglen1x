@@ -18,9 +18,9 @@ INNER=62         # inner width of the menu box
 # ---- helpers ----------------------------------------------------------------
 hline() { printf '%*s' "$1" '' | sed 's/ /─/g'; }
 
-box_top()    { printf '%s╭%s╮%s\n' "$BL" "$(hline $INNER)" "$RS"; }
+box_top()    { printf '%s┌%s┐%s\n' "$BL" "$(hline $INNER)" "$RS"; }
 box_mid()    { printf '%s├%s┤%s\n' "$BL" "$(hline $INNER)" "$RS"; }
-box_bottom() { printf '%s╰%s╯%s\n' "$BL" "$(hline $INNER)" "$RS"; }
+box_bottom() { printf '%s└%s┘%s\n' "$BL" "$(hline $INNER)" "$RS"; }
 
 # title row: centred plain text
 box_title() {
@@ -43,13 +43,13 @@ blank() { printf '%s│%s%*s%s│%s\n' "$BL" "$RS" "$INNER" '' "$BL" "$RS"; }
 # Sets DEV_COLOR and DEV_TEXT (ASCII only, so padding maths stays exact).
 device_status() {
     local d vid pid
-    DEV_COLOR=$RD; DEV_DOT='○'; DEV_TEXT='No device detected'
+    DEV_COLOR=$RD; DEV_DOT='-'; DEV_TEXT='No device detected'
     for d in /sys/bus/usb/devices/*; do
         [ -r "$d/idVendor" ] || continue
         vid=$(cat "$d/idVendor" 2>/dev/null)
         [ "$vid" = "05ac" ] || continue
         pid=$(cat "$d/idProduct" 2>/dev/null)
-        DEV_DOT='●'
+        DEV_DOT='*'
         case "$pid" in
             1227) DEV_COLOR=$GR; DEV_TEXT='DFU mode' ;;
             1281) DEV_COLOR=$YL; DEV_TEXT='Recovery mode' ;;
@@ -113,7 +113,7 @@ pause() {
 
 run_palera1n() {
     clear
-    printf '%s▶ palera1n %s%s\n\n' "$CY" "$*" "$RS"
+    printf '%s> palera1n %s%s\n\n' "$CY" "$*" "$RS"
     if ! command -v palera1n > /dev/null 2>&1; then
         printf '%spalera1n binary not found on this image.%s\n' "$RD" "$RS"
     else
